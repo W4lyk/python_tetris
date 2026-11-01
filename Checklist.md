@@ -1,0 +1,21 @@
+functions.py
+- [x] chose piece
+- [x] piece class
+- [x] board class
+- [x] spawn piece
+- [] colission
+- [] overlap
+- [x] chose sprite
+- [x] transform piece
+- [] rotate piece
+- [x] clear lines
+- [] hitbox detection
+- [] move vallidation
+Tetris.py
+- [x] spawn pieces
+- [] calculate score
+- [x] draw piece
+- [x] handle inputs
+- [] UI
+- [] show score
+- [] make .exe
