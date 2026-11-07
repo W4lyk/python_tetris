@@ -9,7 +9,7 @@ board = Board()
 piece = Piece()
 start_new = True
 drop_timer = 0
-right_timer, left_timer = 4, 4
+right_timer, left_timer = 2, 2
 while running:
     clock.tick(60)
     screen.fill((0, 0, 0))
@@ -21,10 +21,10 @@ while running:
         piece.transform()
         start_new = False
         board.wipe_1s()
-    if pygame.key.get_pressed()[pygame.K_RIGHT] and piece.pos[1] + len(piece.piece[0]) < len(board.board[0]) and right_timer >= 12:
+    if pygame.key.get_pressed()[pygame.K_RIGHT] and piece.pos[1] + len(piece.piece[0]) < len(board.board[0]) and right_timer >= 2:
         piece.pos[1] += 1
         right_timer = 0
-    elif pygame.key.get_pressed()[pygame.K_LEFT] and piece.pos[1] > 0 and left_timer >= 12:
+    elif pygame.key.get_pressed()[pygame.K_LEFT] and piece.pos[1] > 0 and left_timer >= 2:
         piece.pos[1] -= 1
         left_timer = 0
     board.correct_nums()
