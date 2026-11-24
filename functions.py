@@ -92,12 +92,12 @@ class Piece:
             else:
                 i += 1
     def overlap(self, board: Board, ToRight: int = 0, Down: int = 0) -> bool:
-        x, y = self.pos
+        y, x = self.pos
         x += ToRight
         y += Down
         for row in range(len(self.piece)):
             for value in range(len(self.piece[row])):
-                if board.board[row + Down][value + ToRight] + self.piece[row][value] > 2:
+                if board.board[row + y][value + x] + self.piece[row][value] > 2:
                     return True
         return False
 if __name__ == "__main__":

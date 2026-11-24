@@ -22,10 +22,10 @@ while running:
             running = False
         #imput handeling
         elif event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_RIGHT and piece.pos[1] + len(piece.piece[0]) < len(board.board[0]) and not piece.overlap(board, 1, 1):
+            if event.key == pygame.K_RIGHT and piece.pos[1] + len(piece.piece[0]) < len(board.board[0]) and not piece.overlap(board, 1, 0):
                 piece.pos[1] += 1
                 right_timer = 0
-            elif event.key == pygame.K_LEFT and piece.pos[1] > 0 and not piece.overlap(board, -1, 1):
+            elif event.key == pygame.K_LEFT and piece.pos[1] > 0 and not piece.overlap(board, -1, 0):
                     piece.pos[1] -= 1
                     left_timer = 0
     # gets rid of numbers over 2
@@ -52,7 +52,7 @@ while running:
             print("[]" if value == 1 or value == 2 else "  ", end="|")
         print()
     #if should make new piece object
-    if piece.pos[0] + len(piece.piece) >= len(board.board):
+    if piece.pos[0] + len(piece.piece) >= len(board.board) or piece.overlap(board, Down=1):
         board.turn_permanent()
         start_new = True
     pygame.display.flip()
