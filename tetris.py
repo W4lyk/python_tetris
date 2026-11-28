@@ -52,9 +52,12 @@ while running:
             print("[]" if value == 1 or value == 2 else "  ", end="|")
         print()
     #if should make new piece object
-    if piece.pos[0] + len(piece.piece) >= len(board.board) or piece.overlap(board, Down=1):
+    if (piece.pos[0] + len(piece.piece) >= len(board.board) or piece.overlap(board, Down=1)):
         board.turn_permanent()
         start_new = True
+    if board.board[0][5] == 2:
+        print("GAME OVER!")
+        running = False
     pygame.display.flip()
     drop_timer += 1
 pygame.quit()
