@@ -3,7 +3,9 @@ from os import system
 pieces = [
     [
         [0, 0, 0, 0],
-        [1, 1, 1, 1],],
+        [0, 0, 0, 0],
+        [1, 1, 1, 1],
+        [0, 0, 0, 0]],
     [
         [0, 0, 1], 
         [1, 1, 1],
@@ -80,10 +82,16 @@ class Piece:
     def __init__(self) -> None:
         self.index = randint(0, len(pieces)-1)
         self.og_piece = pieces[self.index]
+        self.rotated = self.og_piece.copy()
         self.piece = self.og_piece.copy()
         self.sprite = sprites[self.index]
         self.pos = [0, 3]
-    def transform(self):
+    def rotate(self, direction: int):
+        temp = [[0 for _ in range(len(self.og_piece[0]))] for _ in range(len(self.rotated))]
+        for i in range(4 + direction):
+            for row in range(len(temp)):
+                temp[row] = [square[row] for square in self.rotated[row]]
+    def strip(self):
         i = 0
         while i < len(self.piece):
             if set(self.piece[i]) == {0}:
