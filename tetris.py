@@ -14,7 +14,7 @@ while running:
     screen.fill((0, 0, 0))
     if start_new:
         piece = Piece()
-        piece.transform()
+        piece.strip()
         start_new = False
         board.wipe_1s()
     for event in pygame.event.get():
@@ -24,10 +24,10 @@ while running:
         elif event.type == pygame.KEYDOWN:
             if event.key == pygame.K_RIGHT and piece.pos[1] + len(piece.piece[0]) < len(board.board[0]) and not piece.overlap(board, 1, 0):
                 piece.pos[1] += 1
-                right_timer = 0
             elif event.key == pygame.K_LEFT and piece.pos[1] > 0 and not piece.overlap(board, -1, 0):
                     piece.pos[1] -= 1
-                    left_timer = 0
+            elif event.key == pygame.K_UP:
+                piece.rotate(1)
     # gets rid of numbers over 2
     board.correct_nums()
     #moves piece down

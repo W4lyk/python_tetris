@@ -90,7 +90,9 @@ class Piece:
         temp = [[0 for _ in range(len(self.og_piece[0]))] for _ in range(len(self.rotated))]
         for i in range(4 + direction):
             for row in range(len(temp)):
-                temp[row] = [square[row] for square in self.rotated[row]]
+                temp[row] = [square[row] for square in self.rotated]
+        self.rotated = temp
+        self.piece = self.rotated
     def strip(self):
         i = 0
         while i < len(self.piece):
