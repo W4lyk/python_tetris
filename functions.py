@@ -86,13 +86,14 @@ class Piece:
         self.piece = self.og_piece.copy()
         self.sprite = sprites[self.index]
         self.pos = [0, 3]
-    def rotate(self, direction: int):
-        temp = [[0 for _ in range(len(self.og_piece[0]))] for _ in range(len(self.rotated))]
+    def rotate(self, direction):
+        temp = [row[:] for row in self.og_piece]
         for i in range(4 + direction):
-            for row in range(len(temp)):
-                temp[row] = [square[row] for square in self.rotated]
-        self.rotated = temp
-        self.piece = self.rotated
+            for row in range(len(self.rotated)):
+                for col in range(len(self.rotated)):
+                    temp[len(self.rotated) - 1 -col][row] = self.rotated[row][col]
+        self.rotated = [row[:] for row in temp]
+        self.piece = [row[:] for row in temp]
     def strip(self):
         i = 0
         while i < len(self.piece):

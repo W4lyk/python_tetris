@@ -12,6 +12,7 @@ drop_timer = 0
 while running:
     clock.tick(60)
     screen.fill((0, 0, 0))
+    piece.strip()
     if start_new:
         piece = Piece()
         piece.strip()
@@ -26,8 +27,10 @@ while running:
                 piece.pos[1] += 1
             elif event.key == pygame.K_LEFT and piece.pos[1] > 0 and not piece.overlap(board, -1, 0):
                     piece.pos[1] -= 1
-            elif event.key == pygame.K_UP:
+            elif event.key == pygame.K_z:
                 piece.rotate(1)
+            elif event.key == pygame.K_x:
+                piece.rotate(-1)
     # gets rid of numbers over 2
     board.correct_nums()
     #moves piece down
