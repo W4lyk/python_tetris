@@ -96,12 +96,21 @@ class Piece:
         self.piece = [row[:] for row in temp]
     def strip(self):
         i = 0
+        j = 0
         while i < len(self.piece):
             if set(self.piece[i]) == {0}:
                 del self.piece[i]
                 i = 0
             else:
                 i += 1
+        while j < len(self.piece[0]):
+            column = [row[j] for row in self.piece]
+            if set(column) == {0}:
+                for k in self.piece:
+                    del k[j]
+                    j += 0
+            else:
+                j += 1
     def overlap(self, board: Board, ToRight: int = 0, Down: int = 0) -> bool:
         y, x = self.pos
         x += ToRight
