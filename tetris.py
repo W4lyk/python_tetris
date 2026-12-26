@@ -35,8 +35,6 @@ while running:
                 piece.strip()
             if piece.pos[1] + len(piece.piece[0]) > len(board.board[0]):
                 piece.pos[1] = len(board.board[0]) - len(piece.piece[0])
-            elif piece.pos[1] < 0:
-                piece.pos[1] = 0
     # gets rid of numbers over 2
     board.correct_nums()
     #moves piece down
