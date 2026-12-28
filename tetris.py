@@ -29,8 +29,10 @@ while running:
                     piece.pos[1] -= 1
             elif event.key == pygame.K_z:
                 piece.rotate(1)
+                piece.rotation_stage = (piece.rotation_stage + 1) % 4
             elif event.key == pygame.K_x:
                 piece.rotate(-1)
+                piece.rotation_stage = (piece.rotation_stage - 1) % 4
     # gets rid of numbers over 2
     board.correct_nums()
     #moves piece down
@@ -49,11 +51,11 @@ while running:
             elif board.board[row][value] >= 2:
                 screen.blit(pygame.image.load("blocks\\7.png"), (value * 32, row * 32))
     #renders board in terminal
-    system("cls")
-    for row in board.board:
-        for value in row:
-            print("[]" if value == 1 or value == 2 else "  ", end="|")
-        print()
+    # system("cls")
+    # for row in board.board:
+    #     for value in row:
+    #         print("[]" if value == 1 or value == 2 else "  ", end="|")
+    #     print()
     #if should make new piece object
     if (piece.pos[0] + len(piece.piece) >= len(board.board) or piece.overlap(board, Down=1)):
         board.turn_permanent()

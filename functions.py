@@ -40,6 +40,18 @@ sprites = [
     "blocks\\6.png",
     "blocks\\7.png",
 ]
+right_wall_kicks = {
+    0 : [[0, 0], [-1, 0], [-1,+1], [0,-2], [-1,-2]],
+    1 : [[0, 0], [+1, 0], [+1,-1], [0,+2], [+1,+2]],
+    2 : [[0, 0], [+1, 0], [+1,+1], [0,-2], [+1,-2]],
+    3 : [[0, 0], [-1, 0], [-1,-1], [0,+2], [-1,+2]]
+     }
+left_wall_kicks = {
+    1 : [[0, 0], [+1, 0], [+1,-1], [0,+2], [+1,+2]],
+    2 : [[0, 0], [-1, 0], [-1,+1], [0,-2], [-1,-2]],
+    3 : [[0, 0], [-1, 0], [-1,-1], [0,+2], [-1,+2]],
+    0 : [[0, 0], [+1, 0], [+1,+1], [0,-2], [+1,-2]]
+     }
 def rand_piece():
     global pieces
     return randint(0, len(pieces))
@@ -83,6 +95,7 @@ class Piece:
         self.index = randint(0, len(pieces)-1)
         self.og_piece = pieces[self.index]
         self.rotated = self.og_piece.copy()
+        self.rotation_stage = 0
         self.piece = self.og_piece.copy()
         self.sprite = sprites[self.index]
         self.pos = [0, 3]
@@ -120,6 +133,8 @@ class Piece:
                 if board.board[row + y][value + x] + self.piece[row][value] > 2:
                     return True
         return False
+    def wall_kick(self, board):
+        ...
 if __name__ == "__main__":
     board = Board()
     piece = Piece()
