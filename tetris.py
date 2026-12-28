@@ -29,16 +29,20 @@ while running:
                     piece.pos[1] -= 1
             elif event.key == pygame.K_z:
                 piece.rotate(1)
+                piece.strip()
+                if piece.pos[1] + len(piece.piece[0]) > len(board.board[0]):
+                    shifted = piece.pos[1] + len(piece.piece[0]) - len(board.board[0])
+                    piece.pos[1] = len(board.board[0]) - len(piece.piece[0])
                 if piece.overlap(board):
                     piece.rotate(-1)
-                if piece.pos[1] + len(piece.piece[0]) > len(board.board[0]):
-                    piece.rotate(1)
-                piece.strip()
+                    piece.pos[1] += shifted
+                    piece.strip()
             elif event.key == pygame.K_x:
                 piece.rotate(-1)
-                if piece.overlap(board):
-                    piece.pos[1] = len(board.board[0]) - len(piece.piece[0])
                 piece.strip()
+                if piece.overlap(board):
+                    piece.rotate(1)
+                    piece.strip()
     # gets rid of numbers over 2
     board.correct_nums()
     #moves piece down

@@ -80,7 +80,7 @@ class Board:
                     self.board[row][value] *= 2
 class Piece:
     def __init__(self) -> None:
-        self.index = randint(0, len(pieces)-1)
+        self.index = 0 #randint(0, len(pieces)-1)
         self.og_piece = pieces[self.index]
         self.rotated = self.og_piece.copy()
         self.piece = self.og_piece.copy()
