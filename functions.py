@@ -47,10 +47,10 @@ right_wall_kicks = {
     3 : [[0, 0], [-1, 0], [-1,-1], [0,+2], [-1,+2]]
      }
 left_wall_kicks = {
+    0 : [[0, 0], [+1, 0], [+1,+1], [0,-2], [+1,-2]],
     1 : [[0, 0], [+1, 0], [+1,-1], [0,+2], [+1,+2]],
     2 : [[0, 0], [-1, 0], [-1,+1], [0,-2], [-1,-2]],
-    3 : [[0, 0], [-1, 0], [-1,-1], [0,+2], [-1,+2]],
-    0 : [[0, 0], [+1, 0], [+1,+1], [0,-2], [+1,-2]]
+    3 : [[0, 0], [-1, 0], [-1,-1], [0,+2], [-1,+2]]
      }
 def rand_piece():
     global pieces
@@ -92,7 +92,7 @@ class Board:
                     self.board[row][value] *= 2
 class Piece:
     def __init__(self) -> None:
-        self.index = randint(0, len(pieces)-1)
+        self.index = 5 #randint(0, len(pieces)-1)
         self.og_piece = pieces[self.index]
         self.rotated = self.og_piece.copy()
         self.rotation_stage = 0
@@ -133,17 +133,10 @@ class Piece:
                 if board.board[row + y][value + x] + self.piece[row][value] > 2:
                     return True
         return False
-    def wall_kick(self, board):
-        ...
-if __name__ == "__main__":
-    board = Board()
-    piece = Piece()
-    while piece.pos[0] + len(piece.piece) < len(board.board):
-        system("cls")
-        piece.pos[0] += 1
-        board.wipe_1s()
-        board.spawn(piece)
-        for row in board.board:
-            for value in row:
-                print("[]" if value == 1 else "  ", end="")
-            print()
+    def wall_kick(self, board: Board, direction: str):
+        kicks = eval(direction + "_wall_kicks")[self.rotation_stage]
+        for i in kicks:
+            if not self.overlap(board, i[0], i[1]):
+                for j in range(len(self.pos)):
+                    self.pos[j] += i[j]
+                break
