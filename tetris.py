@@ -30,11 +30,11 @@ while running:
             elif event.key == pygame.K_z:
                 piece.rotate(1)
                 piece.rotation_stage = (piece.rotation_stage + 1) % 4
-                piece.wall_kick(board, "left")
+                piece.SRS(board, "left")
             elif event.key == pygame.K_x:
                 piece.rotate(-1)
                 piece.rotation_stage = (piece.rotation_stage - 1) % 4
-                piece.wall_kick(board, "right")
+                piece.SRS(board, "right")
     # gets rid of numbers over 2
     board.correct_nums()
     #moves piece down
